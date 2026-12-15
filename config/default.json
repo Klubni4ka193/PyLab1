@@ -1,0 +1,7 @@
+{
+  "allowed_templates": ["# TODO: implement", "def main():"],
+  "timeout": 10,
+  "max_attempts": 3,
+  "backoff": 0.05,
+  "jitter": 0.01
+}

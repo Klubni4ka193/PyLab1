@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-example-analyzer"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["lab-submission-analyzers>=1.0,<2"]
+
+[project.entry-points."submission_system.analyzers"]
+nonempty = "example_analyzer:NonemptyAnalyzer"
+
+[tool.setuptools]
+py-modules = ["example_analyzer"]

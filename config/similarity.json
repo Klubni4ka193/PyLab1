@@ -1,0 +1,6 @@
+{
+  "reference_submission_id": "sub-002",
+  "allowed_templates": ["# TODO: implement", "def main():"],
+  "timeout": 10,
+  "max_attempts": 1
+}

@@ -1,0 +1,7 @@
+{
+  "timeout": 10,
+  "max_attempts": 3,
+  "fail_until": 2,
+  "backoff": 0.05,
+  "jitter": 0.01
+}

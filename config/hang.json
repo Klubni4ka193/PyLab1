@@ -1,0 +1,5 @@
+{
+  "hang": true,
+  "timeout": 0.5,
+  "max_attempts": 1
+}

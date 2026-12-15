@@ -1,0 +1,642 @@
+[
+  {
+    "submission_id": "f0-0",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f0-1",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "exact_copy",
+    "parent": "f0-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f0-2",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "formatting",
+    "parent": "f0-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f0-3",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "rename",
+    "parent": "f0-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename"
+  },
+  {
+    "submission_id": "f0-4",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f0-5",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f0-6",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f0-7",
+    "family_id": "family-0",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f1-0",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f1-1",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "exact_copy",
+    "parent": "f1-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f1-2",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "formatting",
+    "parent": "f1-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f1-3",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "rename",
+    "parent": "f1-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename"
+  },
+  {
+    "submission_id": "f1-4",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f1-5",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f1-6",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f1-7",
+    "family_id": "family-1",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f2-0",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f2-1",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "exact_copy",
+    "parent": "f2-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f2-2",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "formatting",
+    "parent": "f2-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f2-3",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "rename",
+    "parent": "f2-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename"
+  },
+  {
+    "submission_id": "f2-4",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f2-5",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f2-6",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f2-7",
+    "family_id": "family-2",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f3-0",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f3-1",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "exact_copy",
+    "parent": "f3-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f3-2",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "formatting",
+    "parent": "f3-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f3-3",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "rename",
+    "parent": "f3-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename"
+  },
+  {
+    "submission_id": "f3-4",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f3-5",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f3-6",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f3-7",
+    "family_id": "family-3",
+    "assignment_id": "lab-2",
+    "split": "tune",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f4-0",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f4-1",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "exact_copy",
+    "parent": "f4-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f4-2",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "formatting",
+    "parent": "f4-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f4-3",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "rename",
+    "parent": "f4-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename with added empty-input guard"
+  },
+  {
+    "submission_id": "f4-4",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f4-5",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f4-6",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f4-7",
+    "family_id": "family-4",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f5-0",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f5-1",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "exact_copy",
+    "parent": "f5-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f5-2",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "formatting",
+    "parent": "f5-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f5-3",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "rename",
+    "parent": "f5-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename with added empty-input guard"
+  },
+  {
+    "submission_id": "f5-4",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f5-5",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f5-6",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f5-7",
+    "family_id": "family-5",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f6-0",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f6-1",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "exact_copy",
+    "parent": "f6-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f6-2",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "formatting",
+    "parent": "f6-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f6-3",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "rename",
+    "parent": "f6-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename with added empty-input guard"
+  },
+  {
+    "submission_id": "f6-4",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f6-5",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f6-6",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f6-7",
+    "family_id": "family-6",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  },
+  {
+    "submission_id": "f7-0",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "original",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "original"
+  },
+  {
+    "submission_id": "f7-1",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "exact_copy",
+    "parent": "f7-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "exact_copy"
+  },
+  {
+    "submission_id": "f7-2",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "formatting",
+    "parent": "f7-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "formatting"
+  },
+  {
+    "submission_id": "f7-3",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "rename",
+    "parent": "f7-0",
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "rename with added empty-input guard"
+  },
+  {
+    "submission_id": "f7-4",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "independent_sum_formula",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "independent_sum_formula"
+  },
+  {
+    "submission_id": "f7-5",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "template_only",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "template_only"
+  },
+  {
+    "submission_id": "f7-6",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "empty",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "empty"
+  },
+  {
+    "submission_id": "f7-7",
+    "family_id": "family-7",
+    "assignment_id": "lab-2",
+    "split": "evaluation",
+    "kind": "syntax_error",
+    "parent": null,
+    "origin": "AI-assisted synthetic example; no real student data",
+    "transformation": "syntax_error"
+  }
+]
