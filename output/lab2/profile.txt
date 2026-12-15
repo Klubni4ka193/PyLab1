@@ -1,0 +1,33 @@
+         2323001 function calls (2108001 primitive calls) in 0.904 seconds
+
+   Ordered by: cumulative time
+   List reduced from 56 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1000    0.004    0.000    0.904    0.001 features.py:116(extract)
+     1000    0.062    0.000    0.901    0.001 features.py:69(_extract)
+    15000    0.011    0.000    0.258    0.000 ast.py:113(dump)
+119000/15000    0.187    0.000    0.245    0.000 ast.py:125(_format)
+    64000    0.126    0.000    0.205    0.000 tokenize.py:433(_tokenize)
+25000/1000    0.057    0.000    0.189    0.000 features.py:57(visit)
+25000/1000    0.015    0.000    0.185    0.000 ast.py:414(visit)
+25000/1000    0.046    0.000    0.184    0.000 ast.py:488(generic_visit)
+     1000    0.016    0.000    0.123    0.000 features.py:44(__init__)
+     1000    0.012    0.000    0.117    0.000 features.py:81(<listcomp>)
+82000/47000    0.013    0.000    0.114    0.000 {method 'join' of 'str' objects}
+14000/10000    0.005    0.000    0.104    0.000 ast.py:170(<genexpr>)
+    26000    0.016    0.000    0.090    0.000 ast.py:380(walk)
+    25000    0.010    0.000    0.071    0.000 {method 'extend' of 'collections.deque' objects}
+    49000    0.034    0.000    0.061    0.000 ast.py:267(iter_child_nodes)
+   148000    0.038    0.000    0.047    0.000 ast.py:255(iter_fields)
+    52000    0.043    0.000    0.043    0.000 {method 'match' of 're.Pattern' objects}
+   521000    0.039    0.000    0.039    0.000 {built-in method builtins.isinstance}
+   386000    0.038    0.000    0.038    0.000 {built-in method builtins.getattr}
+    62000    0.015    0.000    0.023    0.000 <string>:1(<lambda>)
+     1000    0.001    0.000    0.021    0.000 ast.py:33(parse)
+     1000    0.020    0.000    0.020    0.000 {built-in method builtins.compile}
+   141000    0.012    0.000    0.012    0.000 {method 'append' of 'list' objects}
+     2000    0.003    0.000    0.009    0.000 ast.py:430(visit_Constant)
+    76000    0.009    0.000    0.009    0.000 features.py:88(<genexpr>)
+
+

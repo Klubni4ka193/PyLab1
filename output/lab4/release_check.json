@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "duration_seconds": 5.902831099927425,
+  "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "wheel": "lab_submission_analyzers-1.0.0-py3-none-any.whl",
+  "plugin_wheel": "lab_example_analyzer-1.0.0-py3-none-any.whl",
+  "steps": [
+    {
+      "command": [
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "<project>\\dist\\lab_submission_analyzers-1.0.0-py3-none-any.whl",
+        "<project>\\dist\\lab_example_analyzer-1.0.0-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "stdout": "Processing c:\\users\\o11\\desktop\\lab1_submission_project\\dist\\lab_submission_analyzers-1.0.0-py3-none-any.whl\nProcessing c:\\users\\o11\\desktop\\lab1_submission_project\\dist\\lab_example_analyzer-1.0.0-py3-none-any.whl\nInstalling collected packages: lab-submission-analyzers, lab-example-analyzer\nSuccessfully installed lab-example-analyzer-1.0.0 lab-submission-analyzers-1.0.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-c",
+        "import submission_system, importlib.metadata; print(submission_system.__file__); print(importlib.metadata.version('lab-submission-analyzers'))"
+      ],
+      "exit_code": 0,
+      "stdout": "<clean-env>\\venv\\Lib\\site-packages\\submission_system\\__init__.py\n1.0.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "submission_system.school_cli",
+        "submit",
+        "<project>\\data\\submissions.jsonl"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"accepted\": [\n    \"sub-001\",\n    \"sub-002\"\n  ],\n  \"duplicate\": [],\n  \"errors\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "submission_system.school_cli",
+        "analyze",
+        "sub-001",
+        "--key",
+        "external-plugin",
+        "--analyzer",
+        "nonempty"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"job_id\": \"0ae3242a791f4ab5be135e99aefacd4b\",\n  \"idempotency_key\": \"external-plugin\",\n  \"submission_id\": \"sub-001\",\n  \"submission_hash\": \"0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f\",\n  \"analyzer_id\": \"nonempty\",\n  \"config_hash\": \"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\n  \"config\": \"{}\",\n  \"correlation_id\": \"35c28ac014ce474887ff170f6a68b23a\",\n  \"status\": \"succeeded\",\n  \"attempt_no\": 1,\n  \"created_at\": \"2026-12-15T17:31:21.508579+00:00\",\n  \"started_at\": \"2026-12-15T17:31:21.512582+00:00\",\n  \"finished_at\": \"2026-12-15T17:31:21.648573+00:00\",\n  \"error_code\": null\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "submission_system.school_cli",
+        "report",
+        "0ae3242a791f4ab5be135e99aefacd4b"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"report_id\": \"ed4342542bd54aa1b33c935d75ffe022\",\n  \"job_id\": \"0ae3242a791f4ab5be135e99aefacd4b\",\n  \"report\": {\n    \"analyzer_id\": \"nonempty\",\n    \"analyzer_version\": \"1.0\",\n    \"evidence\": [],\n    \"rubric_feedback\": [\n      \"Есть содержимое.\"\n    ],\n    \"score\": null,\n    \"similarity\": null\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "submission_system.school_cli",
+        "decide",
+        "ed4342542bd54aa1b33c935d75ffe022",
+        "--teacher",
+        "release-reviewer",
+        "--outcome",
+        "no_issue",
+        "--rationale",
+        "Automated smoke test of manual-decision command"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"decision_id\": \"d2b382889c0f4337941c83773248e91b\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "submission_system.school_cli",
+        "decisions",
+        "ed4342542bd54aa1b33c935d75ffe022"
+      ],
+      "exit_code": 0,
+      "stdout": "[\n  {\n    \"decision_id\": \"d2b382889c0f4337941c83773248e91b\",\n    \"report_id\": \"ed4342542bd54aa1b33c935d75ffe022\",\n    \"teacher_id\": \"release-reviewer\",\n    \"outcome\": \"no_issue\",\n    \"rationale\": \"Automated smoke test of manual-decision command\",\n    \"created_at\": \"2026-12-15T17:31:21.950581+00:00\"\n  }\n]\n",
+      "stderr": ""
+    }
+  ],
+  "reviewer": "automated clean-environment smoke test; independent human review remains pending"
+}

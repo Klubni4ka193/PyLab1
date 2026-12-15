@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "version": "2.0",
+  "config": {
+    "analyzer_version": "2.0",
+    "allowed_templates": [
+      "# approved header",
+      "print('ready')"
+    ],
+    "seed": 42
+  },
+  "families": {
+    "tune": [
+      "family-0",
+      "family-1",
+      "family-2",
+      "family-3"
+    ],
+    "evaluation": [
+      "family-4",
+      "family-5",
+      "family-6",
+      "family-7"
+    ]
+  },
+  "methods": {
+    "token": {
+      "threshold": 0.08571428571428572,
+      "tune": {
+        "tp": 12,
+        "fp": 4,
+        "tn": 16,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "undefined": 8,
+        "undefined_rate": 0.25,
+        "n": 32
+      },
+      "evaluation": {
+        "tp": 8,
+        "fp": 4,
+        "tn": 16,
+        "fn": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "undefined": 8,
+        "undefined_rate": 0.25,
+        "n": 32
+      }
+    },
+    "ast": {
+      "threshold": 1.0,
+      "tune": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "undefined": 8,
+        "undefined_rate": 0.25,
+        "n": 32
+      },
+      "evaluation": {
+        "tp": 8,
+        "fp": 0,
+        "tn": 20,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "undefined": 8,
+        "undefined_rate": 0.25,
+        "n": 32
+      }
+    }
+  },
+  "undefined_policy": "No review signal; counted as negative in confusion matrix and separately reported as undefined"
+}

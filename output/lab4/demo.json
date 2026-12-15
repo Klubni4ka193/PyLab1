@@ -1,0 +1,563 @@
+[
+  {
+    "command": "school --db demo.sqlite3 submit <project>\\data\\submissions.jsonl",
+    "exit_code": 0,
+    "result": {
+      "accepted": [
+        "sub-001",
+        "sub-002"
+      ],
+      "duplicate": [],
+      "errors": []
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 analyze sub-001 --key demo-analysis --analyzer template --config <project>\\config\\default.json",
+    "exit_code": 0,
+    "result": {
+      "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+      "idempotency_key": "demo-analysis",
+      "submission_id": "sub-001",
+      "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+      "analyzer_id": "template",
+      "config_hash": "e7104e290ab2fcf0d5ecf4542859572b4ee9eca15f6aae21dd06005c5ec96680",
+      "config": "{\"allowed_templates\":[\"# TODO: implement\",\"def main():\"],\"backoff\":0.05,\"jitter\":0.01,\"max_attempts\":3,\"timeout\":10}",
+      "correlation_id": "a1412b11a8cc47b7a9c59fe6d0275aa2",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "created_at": "2026-12-15T17:20:13.674249+00:00",
+      "started_at": "2026-12-15T17:20:13.679255+00:00",
+      "finished_at": "2026-12-15T17:20:13.799895+00:00",
+      "error_code": null
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 report 45f8317c7e4a442bb94e14492f1bebd6",
+    "exit_code": 0,
+    "result": {
+      "report_id": "62bb986ffb224512a2df1a1a5f861380",
+      "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+      "report": {
+        "analyzer_id": "template",
+        "analyzer_version": "1.0",
+        "evidence": [],
+        "rubric_feedback": [
+          "Найдено совпадений с разрешёнными шаблонами: 0.",
+          "Совпадение с разрешённым шаблоном само по себе не означает нарушение."
+        ],
+        "score": null,
+        "similarity": 0.0
+      }
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 decide 62bb986ffb224512a2df1a1a5f861380 --teacher teacher-demo --outcome needs_clarification --rationale Explain the allowed template and AI declaration",
+    "exit_code": 0,
+    "result": {
+      "decision_id": "d09853ccb2114da4b41c6d4ba7b7c2d2"
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 decide 62bb986ffb224512a2df1a1a5f861380 --teacher teacher-demo --outcome no_issue --rationale Explanation accepted after manual review",
+    "exit_code": 0,
+    "result": {
+      "decision_id": "7d9e4d401f8d435298a2371fe917f471"
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 decisions 62bb986ffb224512a2df1a1a5f861380",
+    "exit_code": 0,
+    "result": [
+      {
+        "decision_id": "d09853ccb2114da4b41c6d4ba7b7c2d2",
+        "report_id": "62bb986ffb224512a2df1a1a5f861380",
+        "teacher_id": "teacher-demo",
+        "outcome": "needs_clarification",
+        "rationale": "Explain the allowed template and AI declaration",
+        "created_at": "2026-12-15T17:20:14.084348+00:00"
+      },
+      {
+        "decision_id": "7d9e4d401f8d435298a2371fe917f471",
+        "report_id": "62bb986ffb224512a2df1a1a5f861380",
+        "teacher_id": "teacher-demo",
+        "outcome": "no_issue",
+        "rationale": "Explanation accepted after manual review",
+        "created_at": "2026-12-15T17:20:14.226272+00:00"
+      }
+    ]
+  },
+  {
+    "command": "school --db demo.sqlite3 enqueue sub-001 --key crash-before",
+    "exit_code": 0,
+    "result": {
+      "job_id": "4d453528787b456ba8a224092d149866",
+      "idempotency_key": "crash-before",
+      "submission_id": "sub-001",
+      "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+      "analyzer_id": "length",
+      "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "config": "{}",
+      "correlation_id": "8e461bd9d3c24f96b3b61afe58d0ff3b",
+      "status": "queued",
+      "attempt_no": 0,
+      "created_at": "2026-12-15T17:20:14.516438+00:00",
+      "started_at": null,
+      "finished_at": null,
+      "error_code": null
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 run --crash-at after_compute",
+    "exit_code": 3,
+    "result": {
+      "crash_simulated": "after_compute",
+      "recovery": "school --db <same-db> run"
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 run",
+    "exit_code": 0,
+    "result": {
+      "statuses": {
+        "succeeded": 2
+      },
+      "retries": 1,
+      "attempt_duration_ms": 489.959,
+      "jobs": [
+        {
+          "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+          "idempotency_key": "demo-analysis",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "template",
+          "config_hash": "e7104e290ab2fcf0d5ecf4542859572b4ee9eca15f6aae21dd06005c5ec96680",
+          "config": "{\"allowed_templates\":[\"# TODO: implement\",\"def main():\"],\"backoff\":0.05,\"jitter\":0.01,\"max_attempts\":3,\"timeout\":10}",
+          "correlation_id": "a1412b11a8cc47b7a9c59fe6d0275aa2",
+          "status": "succeeded",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:13.674249+00:00",
+          "started_at": "2026-12-15T17:20:13.679255+00:00",
+          "finished_at": "2026-12-15T17:20:13.799895+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "idempotency_key": "crash-before",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config": "{}",
+          "correlation_id": "8e461bd9d3c24f96b3b61afe58d0ff3b",
+          "status": "succeeded",
+          "attempt_no": 2,
+          "created_at": "2026-12-15T17:20:14.516438+00:00",
+          "started_at": "2026-12-15T17:20:14.922607+00:00",
+          "finished_at": "2026-12-15T17:20:15.035602+00:00",
+          "error_code": null
+        }
+      ],
+      "attempts": [
+        {
+          "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:13.679255+00:00",
+          "finished_at": "2026-12-15T17:20:13.799895+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "attempt_no": 1,
+          "status": "interrupted",
+          "started_at": "2026-12-15T17:20:14.661650+00:00",
+          "finished_at": "2026-12-15T17:20:14.917607+00:00",
+          "error_code": "process_interrupted"
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "attempt_no": 2,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:14.922607+00:00",
+          "finished_at": "2026-12-15T17:20:15.035602+00:00",
+          "error_code": null
+        }
+      ]
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 enqueue sub-001 --key crash-after",
+    "exit_code": 0,
+    "result": {
+      "job_id": "289f29b9d97347b0b3662c03fcdae921",
+      "idempotency_key": "crash-after",
+      "submission_id": "sub-001",
+      "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+      "analyzer_id": "length",
+      "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "config": "{}",
+      "correlation_id": "73b16bac96b64cf0896c8f58abf1616e",
+      "status": "queued",
+      "attempt_no": 0,
+      "created_at": "2026-12-15T17:20:15.177608+00:00",
+      "started_at": null,
+      "finished_at": null,
+      "error_code": null
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 run --crash-at after_commit",
+    "exit_code": 3,
+    "result": {
+      "crash_simulated": "after_commit",
+      "recovery": "school --db <same-db> run"
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 run",
+    "exit_code": 0,
+    "result": {
+      "statuses": {
+        "succeeded": 3
+      },
+      "retries": 1,
+      "attempt_duration_ms": 604.945,
+      "jobs": [
+        {
+          "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+          "idempotency_key": "demo-analysis",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "template",
+          "config_hash": "e7104e290ab2fcf0d5ecf4542859572b4ee9eca15f6aae21dd06005c5ec96680",
+          "config": "{\"allowed_templates\":[\"# TODO: implement\",\"def main():\"],\"backoff\":0.05,\"jitter\":0.01,\"max_attempts\":3,\"timeout\":10}",
+          "correlation_id": "a1412b11a8cc47b7a9c59fe6d0275aa2",
+          "status": "succeeded",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:13.674249+00:00",
+          "started_at": "2026-12-15T17:20:13.679255+00:00",
+          "finished_at": "2026-12-15T17:20:13.799895+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "idempotency_key": "crash-before",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config": "{}",
+          "correlation_id": "8e461bd9d3c24f96b3b61afe58d0ff3b",
+          "status": "succeeded",
+          "attempt_no": 2,
+          "created_at": "2026-12-15T17:20:14.516438+00:00",
+          "started_at": "2026-12-15T17:20:14.922607+00:00",
+          "finished_at": "2026-12-15T17:20:15.035602+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "289f29b9d97347b0b3662c03fcdae921",
+          "idempotency_key": "crash-after",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config": "{}",
+          "correlation_id": "73b16bac96b64cf0896c8f58abf1616e",
+          "status": "succeeded",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:15.177608+00:00",
+          "started_at": "2026-12-15T17:20:15.323607+00:00",
+          "finished_at": "2026-12-15T17:20:15.439072+00:00",
+          "error_code": null
+        }
+      ],
+      "attempts": [
+        {
+          "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:13.679255+00:00",
+          "finished_at": "2026-12-15T17:20:13.799895+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "attempt_no": 1,
+          "status": "interrupted",
+          "started_at": "2026-12-15T17:20:14.661650+00:00",
+          "finished_at": "2026-12-15T17:20:14.917607+00:00",
+          "error_code": "process_interrupted"
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "attempt_no": 2,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:14.922607+00:00",
+          "finished_at": "2026-12-15T17:20:15.035602+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "289f29b9d97347b0b3662c03fcdae921",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:15.323607+00:00",
+          "finished_at": "2026-12-15T17:20:15.439072+00:00",
+          "error_code": null
+        }
+      ]
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 analyze sub-001 --key broken-plugin --analyzer broken",
+    "exit_code": 0,
+    "result": {
+      "job_id": "3f732bc38d6945f282568fe7a59998fc",
+      "idempotency_key": "broken-plugin",
+      "submission_id": "sub-001",
+      "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+      "analyzer_id": "broken",
+      "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "config": "{}",
+      "correlation_id": "871690810a684e359b0e48fb3617bdd2",
+      "status": "failed",
+      "attempt_no": 1,
+      "created_at": "2026-12-15T17:20:15.728216+00:00",
+      "started_at": "2026-12-15T17:20:15.732212+00:00",
+      "finished_at": "2026-12-15T17:20:15.846660+00:00",
+      "error_code": "permanent_adapter_error"
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 analyze sub-001 --key transient --config <project>\\config\\transient.json",
+    "exit_code": 0,
+    "result": {
+      "job_id": "365da05051814405bbf83e44720eb9ff",
+      "idempotency_key": "transient",
+      "submission_id": "sub-001",
+      "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+      "analyzer_id": "length",
+      "config_hash": "ab4feb96484018bd00a8a4e91b89d5f3ef4df72f590661742ce2f30c7673314c",
+      "config": "{\"backoff\":0.05,\"fail_until\":2,\"jitter\":0.01,\"max_attempts\":3,\"timeout\":10}",
+      "correlation_id": "8a7b795804dc420b946b9e95e99ab572",
+      "status": "succeeded",
+      "attempt_no": 3,
+      "created_at": "2026-12-15T17:20:15.997665+00:00",
+      "started_at": "2026-12-15T17:20:16.396775+00:00",
+      "finished_at": "2026-12-15T17:20:16.510364+00:00",
+      "error_code": null
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 demo-cancel sub-001 --key cancel-example",
+    "exit_code": 0,
+    "result": {
+      "job_id": "55d05a0a9add4f3d875e6282a98eb344",
+      "idempotency_key": "cancel-example",
+      "submission_id": "sub-001",
+      "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+      "analyzer_id": "length",
+      "config_hash": "6e51981a4f021dbc82619bbb8871d1ab2547529eab6a00c915bb2d3a4c70e1d0",
+      "config": "{\"hang\":true,\"timeout\":30}",
+      "correlation_id": "506ee9f15b7447d7895a409ffa4c7291",
+      "status": "cancelled",
+      "attempt_no": 1,
+      "created_at": "2026-12-15T17:20:16.657052+00:00",
+      "started_at": "2026-12-15T17:20:16.661049+00:00",
+      "finished_at": "2026-12-15T17:20:16.670043+00:00",
+      "error_code": "cancelled_during_execution"
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 diagnostics",
+    "exit_code": 0,
+    "result": {
+      "statuses": {
+        "cancelled": 1,
+        "failed": 1,
+        "succeeded": 4
+      },
+      "retries": 3,
+      "attempt_duration_ms": 1045.015,
+      "jobs": [
+        {
+          "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+          "idempotency_key": "demo-analysis",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "template",
+          "config_hash": "e7104e290ab2fcf0d5ecf4542859572b4ee9eca15f6aae21dd06005c5ec96680",
+          "config": "{\"allowed_templates\":[\"# TODO: implement\",\"def main():\"],\"backoff\":0.05,\"jitter\":0.01,\"max_attempts\":3,\"timeout\":10}",
+          "correlation_id": "a1412b11a8cc47b7a9c59fe6d0275aa2",
+          "status": "succeeded",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:13.674249+00:00",
+          "started_at": "2026-12-15T17:20:13.679255+00:00",
+          "finished_at": "2026-12-15T17:20:13.799895+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "idempotency_key": "crash-before",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config": "{}",
+          "correlation_id": "8e461bd9d3c24f96b3b61afe58d0ff3b",
+          "status": "succeeded",
+          "attempt_no": 2,
+          "created_at": "2026-12-15T17:20:14.516438+00:00",
+          "started_at": "2026-12-15T17:20:14.922607+00:00",
+          "finished_at": "2026-12-15T17:20:15.035602+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "289f29b9d97347b0b3662c03fcdae921",
+          "idempotency_key": "crash-after",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config": "{}",
+          "correlation_id": "73b16bac96b64cf0896c8f58abf1616e",
+          "status": "succeeded",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:15.177608+00:00",
+          "started_at": "2026-12-15T17:20:15.323607+00:00",
+          "finished_at": "2026-12-15T17:20:15.439072+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "3f732bc38d6945f282568fe7a59998fc",
+          "idempotency_key": "broken-plugin",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "broken",
+          "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "config": "{}",
+          "correlation_id": "871690810a684e359b0e48fb3617bdd2",
+          "status": "failed",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:15.728216+00:00",
+          "started_at": "2026-12-15T17:20:15.732212+00:00",
+          "finished_at": "2026-12-15T17:20:15.846660+00:00",
+          "error_code": "permanent_adapter_error"
+        },
+        {
+          "job_id": "365da05051814405bbf83e44720eb9ff",
+          "idempotency_key": "transient",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "ab4feb96484018bd00a8a4e91b89d5f3ef4df72f590661742ce2f30c7673314c",
+          "config": "{\"backoff\":0.05,\"fail_until\":2,\"jitter\":0.01,\"max_attempts\":3,\"timeout\":10}",
+          "correlation_id": "8a7b795804dc420b946b9e95e99ab572",
+          "status": "succeeded",
+          "attempt_no": 3,
+          "created_at": "2026-12-15T17:20:15.997665+00:00",
+          "started_at": "2026-12-15T17:20:16.396775+00:00",
+          "finished_at": "2026-12-15T17:20:16.510364+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "55d05a0a9add4f3d875e6282a98eb344",
+          "idempotency_key": "cancel-example",
+          "submission_id": "sub-001",
+          "submission_hash": "0168849d92e71610155f0ab8a099bc47ee165b7a1dbcf205bbf76738bd76691f",
+          "analyzer_id": "length",
+          "config_hash": "6e51981a4f021dbc82619bbb8871d1ab2547529eab6a00c915bb2d3a4c70e1d0",
+          "config": "{\"hang\":true,\"timeout\":30}",
+          "correlation_id": "506ee9f15b7447d7895a409ffa4c7291",
+          "status": "cancelled",
+          "attempt_no": 1,
+          "created_at": "2026-12-15T17:20:16.657052+00:00",
+          "started_at": "2026-12-15T17:20:16.661049+00:00",
+          "finished_at": "2026-12-15T17:20:16.670043+00:00",
+          "error_code": "cancelled_during_execution"
+        }
+      ],
+      "attempts": [
+        {
+          "job_id": "45f8317c7e4a442bb94e14492f1bebd6",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:13.679255+00:00",
+          "finished_at": "2026-12-15T17:20:13.799895+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "attempt_no": 1,
+          "status": "interrupted",
+          "started_at": "2026-12-15T17:20:14.661650+00:00",
+          "finished_at": "2026-12-15T17:20:14.917607+00:00",
+          "error_code": "process_interrupted"
+        },
+        {
+          "job_id": "4d453528787b456ba8a224092d149866",
+          "attempt_no": 2,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:14.922607+00:00",
+          "finished_at": "2026-12-15T17:20:15.035602+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "289f29b9d97347b0b3662c03fcdae921",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:15.323607+00:00",
+          "finished_at": "2026-12-15T17:20:15.439072+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "3f732bc38d6945f282568fe7a59998fc",
+          "attempt_no": 1,
+          "status": "failed",
+          "started_at": "2026-12-15T17:20:15.732212+00:00",
+          "finished_at": "2026-12-15T17:20:15.846660+00:00",
+          "error_code": "permanent_adapter_error"
+        },
+        {
+          "job_id": "365da05051814405bbf83e44720eb9ff",
+          "attempt_no": 1,
+          "status": "retry",
+          "started_at": "2026-12-15T17:20:16.001668+00:00",
+          "finished_at": "2026-12-15T17:20:16.107660+00:00",
+          "error_code": "dependency_unavailable"
+        },
+        {
+          "job_id": "365da05051814405bbf83e44720eb9ff",
+          "attempt_no": 2,
+          "status": "retry",
+          "started_at": "2026-12-15T17:20:16.177782+00:00",
+          "finished_at": "2026-12-15T17:20:16.275208+00:00",
+          "error_code": "dependency_unavailable"
+        },
+        {
+          "job_id": "365da05051814405bbf83e44720eb9ff",
+          "attempt_no": 3,
+          "status": "succeeded",
+          "started_at": "2026-12-15T17:20:16.396775+00:00",
+          "finished_at": "2026-12-15T17:20:16.510364+00:00",
+          "error_code": null
+        },
+        {
+          "job_id": "55d05a0a9add4f3d875e6282a98eb344",
+          "attempt_no": 1,
+          "status": "cancelled",
+          "started_at": "2026-12-15T17:20:16.661049+00:00",
+          "finished_at": "2026-12-15T17:20:16.670043+00:00",
+          "error_code": "cancelled_during_execution"
+        }
+      ]
+    }
+  },
+  {
+    "command": "school --db demo.sqlite3 backup <tmp>\\backup.sqlite3",
+    "exit_code": 0,
+    "result": {
+      "backup": "C:\\Users\\o11\\AppData\\Local\\Temp\\lab-demo-mikfnk1k\\backup.sqlite3"
+    }
+  }
+]

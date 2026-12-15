@@ -1,0 +1,2 @@
+# Preserve bytes so SHA256SUMS.json is valid on Windows and Linux checkouts.
+* -text
